@@ -56,6 +56,8 @@
 
             /* ---- question cards: left-accent divider rows, not boxed cards ---- */
             .diag-q { padding: 26px 22px 26px 20px; border-bottom: 1px solid #eee; border-left: 3px solid transparent; transition: opacity .2s, background .2s, border-color .2s; }
+            .diag-q-error { display:none; color:#c0392b; font-size:14px; margin-top:10px; }
+            .diag-q.unanswered .diag-q-error { display:block; }
             .diag-q-tag { display: inline-block; background: #1d2434; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 3px; margin-bottom: 10px; }
             .diag-q-text { color: #092a49; font-size: 17px; font-weight: 600; margin-bottom: 16px; line-height: 1.6; }
             .diag-option { display: block; position: relative; padding: 10px 10px 10px 36px; margin-bottom: 4px; border-radius: 3px; cursor: pointer; color: #555; font-size: 15px; line-height: 1.5; }
@@ -113,10 +115,41 @@
             .diag-submit-btn:disabled { opacity: 0.6; }
             #diagError { display: none; color: #e2554d; text-align: center; margin-top: 15px; font-size: 13.5px; }
 
-            #diagThanks { display: none; text-align: center; max-width: 600px; margin: 70px auto; }
+
+            #diagThanks .more { margin-top: 38px; padding-top: 28px; border-top: 1px solid #e6e8eb; text-align: left; }
+            #diagThanks .more h3 { font-family:'Oswald',sans-serif; color:#092a49; font-size:22px; text-align:center; margin-bottom:6px; }
+            #diagThanks .more .more-sub { text-align:center; font-size:14.5px; color:#797979; margin-bottom:22px; }
+            #diagThanks .more h4 { font-family:'Oswald',sans-serif; color:#092a49; font-size:16px; letter-spacing:.5px; text-transform:uppercase; margin:26px 0 10px 0; }
+            #diagThanks .svc { margin-bottom:14px; font-size:15px; color:#555; line-height:1.7; }
+            #diagThanks .svc strong a { color:#092a49; }
+            #diagThanks details { border-bottom:1px solid #e6e8eb; padding:12px 0; }
+            #diagThanks summary { cursor:pointer; font-weight:700; color:#092a49; font-size:15px; }
+            #diagThanks details p { font-size:14.5px; color:#555; margin:10px 0 2px 0; line-height:1.7; text-align:left; }
+            #diagThanks { display: none; text-align: center; max-width: 640px; margin: 170px auto 90px auto; padding: 0 20px; }
             #diagThanks h2 { color: #092a49; font-family: 'Oswald', sans-serif; margin-bottom: 15px; }
             #diagThanks p { color: #797979; font-size: 16px; }
-        </style>
+        
+            @media (min-width: 992px) {
+                #diagThanks { max-width: 1080px; margin-top: 190px; }
+                #diagThanks h2 { font-size: 40px; }
+                #diagThanks > p { max-width: 720px; margin-left:auto; margin-right:auto; font-size: 18px; line-height: 1.8; }
+                #diagThanks .more { margin-top: 56px; padding-top: 44px; }
+                #diagThanks .more h3 { font-size: 30px; }
+                #diagThanks .more .more-sub { font-size: 17px; max-width: 760px; margin-left:auto; margin-right:auto; margin-bottom: 34px; }
+                #diagThanks .more-cols { display: flex; gap: 56px; align-items: flex-start; }
+                #diagThanks .more-left, #diagThanks .more-right { flex: 1 1 0; min-width: 0; }
+                #diagThanks .more h4 { font-size: 18px; margin-top: 0; }
+                #diagThanks .more-right h4 { margin-top: 0; }
+                #diagThanks .svc { font-size: 17px; }
+                #diagThanks summary { font-size: 17px; }
+                #diagThanks details p { font-size: 16.5px; }
+                #diagThanks #diagThanksEditNote { margin-top: 48px; font-size: 16px; }
+            }
+            @media (min-width: 1800px) {
+                #diagThanks { max-width: 1240px; }
+                #diagThanks > p { font-size: 19px; }
+            }
+</style>
     </head>
 
     <body>
@@ -162,6 +195,7 @@
                             <label class="diag-option"><input type="radio" name="q1" value="Franchise fees and royalties from centres"> Franchise fees and royalties from centres</label>
                             <label class="diag-option"><input type="radio" name="q1" value="Online degrees with partner universities"> Online degrees with partner universities</label>
                             <label class="diag-option"><input type="radio" name="q1" value="They carry their own weight, there is no single engine"> They carry their own weight, there is no single engine</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q1_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                         <div class="diag-q" data-q="q2">
@@ -172,6 +206,7 @@
                             <label class="diag-option"><input type="radio" name="q2" value="A pilot or demo that proved itself"> A pilot or demo that proved itself</label>
                             <label class="diag-option"><input type="radio" name="q2" value="The weight of a name or certification attached to the programme"> The weight of a name or certification attached to the programme</label>
                             <label class="diag-option"><input type="radio" name="q2" value="They came to us, we did not chase"> They came to us, we did not chase</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q2_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                         <div class="diag-q" data-q="q3">
@@ -181,6 +216,7 @@
                             <label class="diag-option"><input type="radio" name="q3" value="About half"> About half</label>
                             <label class="diag-option"><input type="radio" name="q3" value="A few, mostly by accident"> A few, mostly by accident</label>
                             <label class="diag-option"><input type="radio" name="q3" value="We have never counted"> We have never counted</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q3_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                         <div class="diag-q" data-q="q4">
@@ -190,6 +226,7 @@
                             <label class="diag-option"><input type="radio" name="q4" value="The franchisee follows up, and we see the outcome"> The franchisee follows up, and we see the outcome</label>
                             <label class="diag-option"><input type="radio" name="q4" value="The franchisee follows up, and we see very little"> The franchisee follows up, and we see very little</label>
                             <label class="diag-option"><input type="radio" name="q4" value="It varies so much by centre that I could not say"> It varies so much by centre that I could not say</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q4_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                         <div class="diag-q" data-q="q5">
@@ -199,6 +236,7 @@
                             <label class="diag-option"><input type="radio" name="q5" value="It squeezes the margin, it limits what a centre can invest"> It squeezes the margin, it limits what a centre can invest</label>
                             <label class="diag-option"><input type="radio" name="q5" value="Both, depending on the city"> Both, depending on the city</label>
                             <label class="diag-option"><input type="radio" name="q5" value="We have never examined it that closely"> We have never examined it that closely</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q5_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                         <div class="diag-q" data-q="q6">
@@ -209,6 +247,7 @@
                             <label class="diag-option"><input type="radio" name="q6" value="Ikigai becomes the best-known name in applied AI training"> Ikigai becomes the best-known name in applied AI training</label>
                             <label class="diag-option"><input type="radio" name="q6" value="The same work, run with less effort and cost"> The same work, run with less effort and cost</label>
                             <label class="diag-option"><input type="radio" name="q6" value="Something else, I will explain below"> Something else, I will explain below</label>
+                            <div class="diag-q-error">Please choose one option to continue.</div>
                             <div class="diag-addl"><label>Want to add something on your choice of answer above? Write here.</label><textarea name="q6_addl" rows="1" placeholder="Optional"></textarea></div>
                         </div>
                     </div>
@@ -236,6 +275,33 @@
             <p>Your answers have reached my inbox, and I will read every one myself over the next few days and write to you by email.</p>
             <p>To be clear about what this was: it was not a pitch, and there is nothing you need to do or decide. It was a friendly gesture, and the reason I asked these questions is that I find Ikigai's story genuinely interesting.</p>
             <p>If there turns out to be something worth doing together, it will depend entirely on where you want to see Ikigai over the next 12 to 24 months, and we can talk about that whenever it suits you.</p>
+            <div class="more">
+                <h3>If you are curious what I do</h3>
+                <p class="more-sub">Entirely optional, just a quick look. You know my Chimmera days, including the franchise I used to own, so franchising is not new ground for me.</p>
+
+                <div class="more-cols"><div class="more-left"><h4>How I work</h4>
+                <p class="svc">Even within education, every business is different, so I do not arrive with a template. I start with questions like the ones you just answered, listen first, and then shape the work around what that particular business actually needs.</p>
+
+                <h4>Where I can help</h4>
+                <p class="svc"><strong><a href="/gtm-consulting.html">GTM consulting</a></strong><br>Finding what is actually holding growth back, then building a plan to fix it and seeing it through.</p>
+                <p class="svc"><strong><a href="/fractional-cmo.html">Fractional or interim CMO</a></strong><br>Senior marketing leadership on your terms, without the cost or timeline of a full-time hire.</p>
+                <p class="svc"><strong><a href="/fundraise-readiness-audit.html">Fundraise readiness</a></strong><br>Stress-testing a growth story and its projections before they go in front of investors.</p>
+
+                </div><div class="more-right"><h4>A few questions people ask</h4>
+                <details><summary>We are in education. Does that matter?</summary>
+                    <p>Less than you would think, and more than a template can handle. The industry sets the context, but the real answers sit in how your business earns, grows and holds together. That is why I begin with questions, not a playbook.</p></details>
+                <details><summary>Do you bring a ready-made framework?</summary>
+                    <p>No. I use my experience to ask better questions, but what comes back is built fresh for the business in front of me. Two education businesses will not get the same answer from me.</p></details>
+                <details><summary>How does something like this usually begin?</summary>
+                    <p>With a conversation and a few honest questions, exactly like this one. If it turns out there is something worth doing, we work out together what that looks like. Nothing is assumed in advance.</p></details>
+                <details><summary>Can you help with just one part of the business?</summary>
+                    <p>Yes. It could be the franchise network, institutional sales or the student funnel alone. The work is sized to the problem, not to a package.</p></details>
+                <details><summary>How involved would you need to be with our team?</summary>
+                    <p>As much or as little as makes sense. Some work is a few focused conversations, some sits alongside your team for a while. We decide that together, around how you already work.</p></details>
+                <details><summary>What does it cost?</summary>
+                    <p>It depends entirely on the scope, so I would rather not quote a number in the abstract. We would discuss it only after we are both sure there is something worth doing.</p></details>
+            </div></div>
+            </div>
             <p id="diagThanksEditNote">Changed your mind about something? Come back to this page within the next 48 hours and your answers will be waiting here, ready to edit.</p>
         </div>
         <!-- Diagnostic End -->
