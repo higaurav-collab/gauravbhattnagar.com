@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        
+        <title>Swiss School of Beauty | A Few Honest Questions | Gaurav Bhatnagar</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta name="robots" content="noindex, nofollow, noarchive">
+        <!-- Favicon -->
+        <link href="/img/favicon.ico" rel="icon">
+        <link href="/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Lato&family=Oswald:wght@200;300;400&display=swap" rel="stylesheet">
+
+        <!-- CSS Libraries -->
+        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+        <link href="/lib/animate/animate.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="/css/style.css" rel="stylesheet">
+
+        <style>
+            /* ---- hero / intro — same treatment as the strategy report's opener ---- */
+            .strat-meta { text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; color: #0796fe; font-weight: 600; text-align: center; margin-bottom: 10px; }
+            .strat-intro { max-width: 720px; margin: 0 auto; text-align: center; }
+            .strat-intro h1 { font-size: 30px; margin-bottom: 20px; color: #092a49; font-family: 'Oswald', sans-serif; }
+            .strat-intro p { color: #797979; font-size: 16px; line-height: 1.9; margin-bottom: 14px; }
+            .strat-intro p:last-child { margin-bottom: 0; }
+
+            .diag-progress { max-width: 720px; margin: 26px auto 0 auto; text-align: center; color: #999; font-size: 13px; }
+            .diag-edit-banner { display:none; max-width: 720px; margin: 20px auto 0 auto; background:#eef6ff; border:1px solid #bfe0ff; color:#092a49; font-size:14px; line-height:1.7; text-align:left; padding:16px 20px; border-radius:4px; }
+            .diag-edit-banner.is-locked { background:#f2f3f5; border-color:#dcdfe4; }
+            .diag-edit-banner strong { color:#092a49; }
+
+            /* ---- quicknav, same pill bar as the strategy report ---- */
+            .quicknav { background: #f8f9fa; border-top: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; padding: 14px 0; margin: 34px 0 0 0; }
+            .quicknav .container { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+            .quicknav span.label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #797979; margin-right: 6px; }
+            .quicknav a { display: inline-block; font-size: 13px; padding: 6px 14px; border: 1px solid rgba(9,42,73,.15); border-radius: 20px; color: #092a49; }
+            .quicknav a:hover { background: #092a49; color: #ffffff; border-color: #092a49; text-decoration: none; }
+
+            /* ---- section bands, alternating white/grey, same as the strategy report ---- */
+            .strat-section { padding: 46px 0; border-top: 1px solid #eee; scroll-margin-top: 30px; }
+            .strat-section:first-of-type { border-top: none; }
+            .strat-section.alt { background: #f8f9fa; }
+            .section-eyebrow { text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; color: #0796fe; font-weight: 600; margin-bottom: 8px; }
+            .strat-section h2 { font-size: 24px; margin-bottom: 10px; font-weight: 400; color: #092a49; font-family: 'Oswald', sans-serif; }
+            .strat-section-intro { color: #555; font-size: 15.5px; line-height: 1.8; margin: 0 0 28px 0; max-width: 680px; }
+
+            .signal-band { background: #092a49; color: #cfe3f5; }
+            .signal-band h2 { color: #ffffff; }
+            .signal-band .section-eyebrow { color: #5ec4ff; }
+            .signal-band p { color: #cfe3f5; }
+            .signal-band .strat-section-intro { color: #cfe3f5; }
+
+            /* ---- question cards: left-accent divider rows, not boxed cards ---- */
+            .diag-q { padding: 26px 22px 26px 20px; border-bottom: 1px solid #eee; border-left: 3px solid transparent; transition: opacity .2s, background .2s, border-color .2s; }
+            .diag-q-tag { display: inline-block; background: #1d2434; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 3px; margin-bottom: 10px; }
+            .diag-q-text { color: #092a49; font-size: 17px; font-weight: 600; margin-bottom: 16px; line-height: 1.6; }
+            .diag-option { display: block; position: relative; padding: 10px 10px 10px 36px; margin-bottom: 4px; border-radius: 3px; cursor: pointer; color: #555; font-size: 15px; line-height: 1.5; }
+            .diag-option:hover { background: #ffffff; }
+            .diag-option input { position: absolute; left: 12px; top: 13px; }
+            .diag-q.unanswered { border-left-color: #e2554d; background: #fff8f7; }
+
+            /* ---- optional "anything to add" box under every MCQ question ---- */
+            .diag-addl { margin-top: 14px; }
+            .diag-addl label { display:block; color:#999; font-size:12.5px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+            .diag-addl textarea, .diag-open-text { width:100%; border:1px solid #e2e2e2; border-radius:3px; padding:10px 12px; font-size:14.5px; color:#444; font-family:'Lato',sans-serif; resize:vertical; min-height:54px; background:#fff; }
+            .diag-addl textarea:focus, .diag-open-text:focus { outline:none; border-color:#0796fe; }
+            .diag-open-text { min-height:90px; font-size:15px; }
+
+            /* ---- brand-comparison example box — the site's own meaning-box component ---- */
+            .meaning-box { margin: 0 0 18px 0; padding: 18px 22px; background: #eef6ff; border-left: 3px solid #0796fe; }
+            .meaning-box .label { text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; display: block; margin-bottom: 8px; color: #0796fe; }
+            .meaning-box p { margin: 0; font-size: 14.5px; line-height: 1.8; color: #092a49; }
+            .meaning-box p:not(:last-child) { margin-bottom: 8px; }
+            .meaning-box em { font-style: italic; }
+
+            /* ---- flag-for-clarity control ---- */
+            .diag-flag-row { margin-top:14px; padding-top:12px; border-top:1px dashed #e2e2e2; }
+            .diag-flag-link { color:#6b7280; font-size:13px; cursor:pointer; text-decoration:underline; background:none; border:none; padding:0; }
+            .diag-flag-link:hover { color:#495057; }
+            .diag-flag-confirm { display:none; background:#f4f5f6; border:1px solid #dadde1; border-radius:3px; padding:12px 16px; margin-top:10px; }
+            .diag-flag-confirm p { color:#495057; font-size:13.5px; margin-bottom:10px; }
+            .diag-flag-confirm button { font-size:13px; padding:6px 14px; border-radius:3px; border:none; margin-right:8px; cursor:pointer; }
+            .diag-flag-yes { background:#6b7280; color:#fff; }
+            .diag-flag-no { background:#eee; color:#555; }
+            .diag-q.flagged { border-left-color:#9aa1a9; background:#f7f8f9; opacity:.85; }
+            .diag-q.flagged .diag-option, .diag-q.flagged .diag-addl, .diag-q.flagged .diag-open-text-wrap, .diag-q.flagged .meaning-box { opacity:.35; pointer-events:none; }
+            .diag-flag-badge { display:none; background:#9aa1a9; color:#fff; font-size:11px; text-transform:uppercase; letter-spacing:1px; padding:3px 10px; border-radius:3px; margin-bottom:10px; }
+            .diag-q.flagged .diag-flag-badge { display:inline-block; }
+            .diag-unflag-row { display:none; margin-top:12px; }
+            .diag-q.flagged .diag-unflag-row { display:block; }
+            .diag-q.flagged .diag-flag-row { display:none; }
+            .diag-unflag-link { color:#0796fe; font-size:13px; cursor:pointer; text-decoration:underline; background:none; border:none; padding:0; }
+
+            /* ---- closing pain-point section, styled to sit on the navy signal-band ---- */
+            .diag-painpoint-wrap { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 20px 24px; margin-bottom: 16px; }
+            .diag-painpoint-wrap textarea { width:100%; background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.22); border-radius:3px; padding:10px 12px; font-size:15px; color:#eaf3fb; font-family:'Lato',sans-serif; resize:vertical; min-height:60px; }
+            .diag-painpoint-wrap textarea::placeholder { color: #8ca6bd; }
+            .diag-painpoint-wrap textarea:focus { outline:none; border-color:#5ec4ff; }
+            .diag-painpoint-label { color:#5ec4ff; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; font-weight:600; margin-bottom:10px; }
+
+            /* ---- the finish line: name / email / submit ---- */
+            .diag-contact-block { background: #1d2434; border-radius: 4px; padding: 35px 30px; max-width: 560px; margin: 0 auto; }
+            .diag-contact-block label { color: #fff; font-size: 14px; margin-bottom: 6px; display: block; }
+            .diag-contact-block p { color: #b9c0cc; font-size: 14px; margin-bottom: 20px; }
+            .diag-submit-btn { background: #0796fe; color: #fff; border: none; padding: 14px 45px; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; border-radius: 3px; margin-top: 10px; cursor: pointer; transition: .2s; }
+            .diag-submit-btn:hover { background: #067ed6; color: #fff; }
+            .diag-submit-btn:disabled { opacity: 0.6; }
+            #diagError { display: none; color: #e2554d; text-align: center; margin-top: 15px; font-size: 15px; font-weight: 600; line-height: 1.6; background: #fff8f7; border: 1px solid #e2554d; border-radius: 3px; padding: 12px 16px; }\n            #diagError a.diag-jump { color: #e2554d !important; text-decoration: underline; }
+
+            #diagThanks { display: none; text-align: center; max-width: 600px; margin: 70px auto; }
+            #diagThanks h2 { color: #092a49; font-family: 'Oswald', sans-serif; margin-bottom: 15px; }
+            #diagThanks p { color: #797979; font-size: 16px; }
+        </style>
+    </head>
+
+    <body>
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="/index.html" class="navbar-brand">Gaurav Bhatnagar</a>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- Diagnostic Start -->
+        <div id="diagForm">
+
+            <div class="service mt-125">
+                <div class="container">
+                    <div class="strat-intro">
+                        <p class="strat-meta">Swiss School of Beauty</p>
+                        <h1>Arvind, A Few Honest Questions About Swiss School of Beauty</h1>
+                        <p>
+                            Arvind, before our meeting on 16 December I went through Swiss School of Beauty properly: your website, your branch network
+                            and your Instagram. These questions come out of that homework, so they are about your business and nobody else's.
+                        </p>
+                        <p>
+                            Almost everything is tap-to-pick, and you can do it from your phone between meetings. There is one written answer,
+                            and an optional box under each question if you want to add anything. It should take about 15 minutes.
+                        </p>
+                        <p>
+                            Answer the way things actually are today, not the way you would like them to be. The honest version is the only one
+                            that helps me tell you something useful when we meet.
+                        </p>
+                        <p style="color:#6b7280; font-weight:600;">Every question needs an answer before you can send. If you honestly do not know, pick the closest option and say so in the box.</p>
+                        <p style="color:#0796fe; font-weight:600;">
+                            Your answers are saved here as you go. Once you send them, you will still have a window to come back and change anything before I treat them as final.
+                        </p>
+                        <p>
+                            Everything you share here comes straight to my own inbox, no one else sees it. Your information is in safe hands.
+                        </p>
+                    </div>
+                    <div class="diag-progress"><span id="diagProgressText">0 of 0 answered</span></div>
+                    <div class="diag-edit-banner" id="diagEditBanner"></div>
+                </div>
+            </div>
+
+            <div class="quicknav">
+                <div class="container">
+                    <span class="label">Jump to</span>
+                    <a href="#secA">A &middot; Start With You</a>
+                    <a href="#secB">B &middot; Growth &amp; Revenue</a>
+                    <a href="#secC">C &middot; Competition</a>
+                    <a href="#secD">D &middot; Team &amp; Delivery</a>
+                    <a href="#secE">E &middot; Money &amp; Pricing</a>
+                    <a href="#secF">F &middot; The Honest Section</a>
+                    <a href="#secG">G &middot; Network &amp; Model</a>
+                    <a href="#secH">H &middot; Proof &amp; Marketing</a>
+                    <a href="#secPain">Pain Points</a>
+                </div>
+            </div>
+
+            <form id="diagnosticForm">
+
+                <!-- SECTION A -->
+                <div class="strat-section" id="secA">
+                    <div class="container">
+                        <div class="section-eyebrow">Section A</div>
+                        <h2>Start With You</h2>
+
+                        <div class="diag-q" data-q="q1">
+                            <div class="diag-q-text">1. When a student asks why they should pick you over another academy, does your whole network give the same answer?</div>
+                            <label class="diag-option"><input type="radio" name="q1" value="Yes, every centre says the same thing"> Yes, every centre says the same thing</label>
+                            <label class="diag-option"><input type="radio" name="q1" value="Yes, but each centre says it differently"> Yes, but each centre says it differently</label>
+                            <label class="diag-option"><input type="radio" name="q1" value="Not really"> Not really</label>
+                            <label class="diag-option"><input type="radio" name="q1" value="No clear answer exists yet"> No clear answer exists yet</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q1_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q2" data-type="open">
+                            <div class="diag-q-text">2. In plain words, the way you'd explain it to a stranger at a wedding, what does Swiss School of Beauty actually sell, and who actually pays for it?</div>
+                            <div class="diag-open-text-wrap"><textarea class="diag-open-text" name="q2" placeholder="Your answer"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section alt" id="secB">
+                    <div class="container">
+                        <div class="section-eyebrow">Section B</div>
+                        <h2>Growth &amp; Revenue Reality</h2>
+
+                        <div class="diag-q" data-q="q3">
+                            <div class="diag-q-text">3. How is the business growing right now?</div>
+                            <label class="diag-option"><input type="radio" name="q3" value="Growing fast"> Growing fast</label>
+                            <label class="diag-option"><input type="radio" name="q3" value="Growing steadily"> Growing steadily</label>
+                            <label class="diag-option"><input type="radio" name="q3" value="Flat"> Flat</label>
+                            <label class="diag-option"><input type="radio" name="q3" value="Falling"> Falling</label>
+                            <label class="diag-option"><input type="radio" name="q3" value="Not sure"> Not sure</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q3_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q4">
+                            <div class="diag-q-text">4. Do you know what it costs you to win one new student, or one new franchise partner?</div>
+                            <label class="diag-option"><input type="radio" name="q4" value="Yes, I track it"> Yes, I track it</label>
+                            <label class="diag-option"><input type="radio" name="q4" value="Only a rough idea"> Only a rough idea</label>
+                            <label class="diag-option"><input type="radio" name="q4" value="No idea"> No idea</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q4_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q5">
+                            <div class="diag-q-text">5. Does most of your income come from just a few centres?</div>
+                            <label class="diag-option"><input type="radio" name="q5" value="Yes, a few centres bring most of it"> Yes, a few centres bring most of it</label>
+                            <label class="diag-option"><input type="radio" name="q5" value="No, it is spread across many centres"> No, it is spread across many centres</label>
+                            <label class="diag-option"><input type="radio" name="q5" value="I have not checked"> I have not checked</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q5_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section" id="secC">
+                    <div class="container">
+                        <div class="section-eyebrow">Section C</div>
+                        <h2>Competition</h2>
+
+                        <div class="diag-q" data-q="q6">
+                            <div class="diag-q-text">6. Can you name your three closest competitors right now?</div>
+                            <label class="diag-option"><input type="radio" name="q6" value="Yes, easily"> Yes, easily</label>
+                            <label class="diag-option"><input type="radio" name="q6" value="Only one or two"> Only one or two</label>
+                            <label class="diag-option"><input type="radio" name="q6" value="No"> No</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q6_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section alt" id="secD">
+                    <div class="container">
+                        <div class="section-eyebrow">Section D</div>
+                        <h2>Team &amp; Delivery</h2>
+
+                        <div class="diag-q" data-q="q7">
+                            <div class="diag-q-text">7. Could you add 2 or 3 new centres tomorrow without getting personally involved?</div>
+                            <label class="diag-option"><input type="radio" name="q7" value="Yes, easily"> Yes, easily</label>
+                            <label class="diag-option"><input type="radio" name="q7" value="Yes, but with some strain"> Yes, but with some strain</label>
+                            <label class="diag-option"><input type="radio" name="q7" value="No, it needs me"> No, it needs me</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q7_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section" id="secE">
+                    <div class="container">
+                        <div class="section-eyebrow">Section E</div>
+                        <h2>Money &amp; Pricing</h2>
+
+                        <div class="diag-q" data-q="q8">
+                            <div class="diag-q-text">8. Do you feel your course fees and franchise terms are priced right?</div>
+                            <label class="diag-option"><input type="radio" name="q8" value="About right"> About right</label>
+                            <label class="diag-option"><input type="radio" name="q8" value="Too low, we could charge more"> Too low, we could charge more</label>
+                            <label class="diag-option"><input type="radio" name="q8" value="Too high"> Too high</label>
+                            <label class="diag-option"><input type="radio" name="q8" value="Never tested"> Never tested</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q8_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section alt" id="secF">
+                    <div class="container">
+                        <div class="section-eyebrow">Section F</div>
+                        <h2>The Honest Section</h2>
+
+                        <div class="diag-q" data-q="q9">
+                            <div class="diag-q-text">9. What worries you most about the business right now?</div>
+                            <label class="diag-option"><input type="radio" name="q9" value="Too few new franchise partners"> Too few new franchise partners</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Too few students per centre"> Too few students per centre</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Brand not strong enough"> Brand not strong enough</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Centres not following our standards"> Centres not following our standards</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Competition"> Competition</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Cash flow"> Cash flow</label>
+                            <label class="diag-option"><input type="radio" name="q9" value="Something else (tell me below)"> Something else (tell me below)</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q9_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q10">
+                            <div class="diag-q-text">10. A year from now, what would success look like?</div>
+                            <label class="diag-option"><input type="radio" name="q10" value="More centres"> More centres</label>
+                            <label class="diag-option"><input type="radio" name="q10" value="More students per centre"> More students per centre</label>
+                            <label class="diag-option"><input type="radio" name="q10" value="A much stronger brand"> A much stronger brand</label>
+                            <label class="diag-option"><input type="radio" name="q10" value="Higher fees"> Higher fees</label>
+                            <label class="diag-option"><input type="radio" name="q10" value="Better profit"> Better profit</label>
+                            <label class="diag-option"><input type="radio" name="q10" value="A new country"> A new country</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q10_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                
+
+                                <div class="strat-section" id="secG">
+                    <div class="container">
+                        <div class="section-eyebrow">Section G</div>
+                        <h2>Your Network and the Model</h2>
+
+                        <div class="diag-q" data-q="q11">
+                            <div class="diag-q-text">11. How do new franchise partners usually find you?</div>
+                            <label class="diag-option"><input type="radio" name="q11" value="Referral from an existing partner"> Referral from an existing partner</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Your own or the founders&#x27; network"> Your own or the founders' network</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Social media"> Social media</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Franchise portals or expos"> Franchise portals or expos</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Paid ads"> Paid ads</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Awards or events"> Awards or events</label>
+                            <label class="diag-option"><input type="radio" name="q11" value="Not sure"> Not sure</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q11_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q12">
+                            <div class="diag-q-text">12. Is there a clear step-by-step process from first enquiry to signing a partner?</div>
+                            <label class="diag-option"><input type="radio" name="q12" value="Yes, written and followed"> Yes, written and followed</label>
+                            <label class="diag-option"><input type="radio" name="q12" value="Yes, but informal"> Yes, but informal</label>
+                            <label class="diag-option"><input type="radio" name="q12" value="No, every case is different"> No, every case is different</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q12_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q13">
+                            <div class="diag-q-text">13. Of the centres that sign, how many open and start enrolling within 90 days?</div>
+                            <label class="diag-option"><input type="radio" name="q13" value="Almost all"> Almost all</label>
+                            <label class="diag-option"><input type="radio" name="q13" value="Most"> Most</label>
+                            <label class="diag-option"><input type="radio" name="q13" value="About half"> About half</label>
+                            <label class="diag-option"><input type="radio" name="q13" value="Fewer than half"> Fewer than half</label>
+                            <label class="diag-option"><input type="radio" name="q13" value="I don&#x27;t track this"> I don't track this</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q13_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q14">
+                            <div class="diag-q-text">14. Do you know how long a new centre takes to break even?</div>
+                            <label class="diag-option"><input type="radio" name="q14" value="Yes, clearly"> Yes, clearly</label>
+                            <label class="diag-option"><input type="radio" name="q14" value="Only a rough idea"> Only a rough idea</label>
+                            <label class="diag-option"><input type="radio" name="q14" value="No"> No</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q14_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q15">
+                            <div class="diag-q-text">15. After signing, does a new partner get a written plan for the first 90 days?</div>
+                            <label class="diag-option"><input type="radio" name="q15" value="Yes, a written plan"> Yes, a written plan</label>
+                            <label class="diag-option"><input type="radio" name="q15" value="Some help, but no plan"> Some help, but no plan</label>
+                            <label class="diag-option"><input type="radio" name="q15" value="Mostly left on their own"> Mostly left on their own</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q15_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q16">
+                            <div class="diag-q-text">16. Who brings in student enquiries for a centre?</div>
+                            <label class="diag-option"><input type="radio" name="q16" value="Head office campaigns"> Head office campaigns</label>
+                            <label class="diag-option"><input type="radio" name="q16" value="Each centre on its own"> Each centre on its own</label>
+                            <label class="diag-option"><input type="radio" name="q16" value="A mix, nothing clear"> A mix, nothing clear</label>
+                            <label class="diag-option"><input type="radio" name="q16" value="Mostly word of mouth"> Mostly word of mouth</label>
+                            <label class="diag-option"><input type="radio" name="q16" value="Not sure"> Not sure</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q16_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q17">
+                            <div class="diag-q-text">17. Do all centres use one brand kit (designs, scripts, templates)?</div>
+                            <label class="diag-option"><input type="radio" name="q17" value="Yes, and they follow it"> Yes, and they follow it</label>
+                            <label class="diag-option"><input type="radio" name="q17" value="Yes, but many drift from it"> Yes, but many drift from it</label>
+                            <label class="diag-option"><input type="radio" name="q17" value="Only a few materials exist"> Only a few materials exist</label>
+                            <label class="diag-option"><input type="radio" name="q17" value="No kit exists"> No kit exists</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q17_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-section alt" id="secH">
+                    <div class="container">
+                        <div class="section-eyebrow">Section H</div>
+                        <h2>Proof, Reach and Marketing Money</h2>
+
+                        <div class="diag-q" data-q="q18">
+                            <div class="diag-q-text">18. Who manages your website and Instagram day to day?</div>
+                            <label class="diag-option"><input type="radio" name="q18" value="An in-house team"> An in-house team</label>
+                            <label class="diag-option"><input type="radio" name="q18" value="One agency"> One agency</label>
+                            <label class="diag-option"><input type="radio" name="q18" value="Each centre manages its own"> Each centre manages its own</label>
+                            <label class="diag-option"><input type="radio" name="q18" value="The founders themselves"> The founders themselves</label>
+                            <label class="diag-option"><input type="radio" name="q18" value="Nobody clearly"> Nobody clearly</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q18_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q19">
+                            <div class="diag-q-text">19. Roughly how much does the whole network spend on marketing in a month?</div>
+                            <label class="diag-option"><input type="radio" name="q19" value="Under ₹2 lakh"> Under ₹2 lakh</label>
+                            <label class="diag-option"><input type="radio" name="q19" value="₹2 to 5 lakh"> ₹2 to 5 lakh</label>
+                            <label class="diag-option"><input type="radio" name="q19" value="₹5 to 15 lakh"> ₹5 to 15 lakh</label>
+                            <label class="diag-option"><input type="radio" name="q19" value="Above ₹15 lakh"> Above ₹15 lakh</label>
+                            <label class="diag-option"><input type="radio" name="q19" value="Not sure"> Not sure</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q19_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q20">
+                            <div class="diag-q-text">20. Who pays for most of that marketing?</div>
+                            <label class="diag-option"><input type="radio" name="q20" value="Head office"> Head office</label>
+                            <label class="diag-option"><input type="radio" name="q20" value="The centres"> The centres</label>
+                            <label class="diag-option"><input type="radio" name="q20" value="Shared between both"> Shared between both</label>
+                            <label class="diag-option"><input type="radio" name="q20" value="Not clear"> Not clear</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q20_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q21">
+                            <div class="diag-q-text">21. Your website does not show course fees or partner terms. Is that on purpose?</div>
+                            <label class="diag-option"><input type="radio" name="q21" value="Yes, we quote on enquiry"> Yes, we quote on enquiry</label>
+                            <label class="diag-option"><input type="radio" name="q21" value="Partly"> Partly</label>
+                            <label class="diag-option"><input type="radio" name="q21" value="No, it needs fixing"> No, it needs fixing</label>
+                            <label class="diag-option"><input type="radio" name="q21" value="I had not noticed"> I had not noticed</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q21_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q22">
+                            <div class="diag-q-text">22. If a parent asks, can you show proof of your approvals and placement numbers within a minute?</div>
+                            <label class="diag-option"><input type="radio" name="q22" value="Yes, ready to show"> Yes, ready to show</label>
+                            <label class="diag-option"><input type="radio" name="q22" value="Some of it"> Some of it</label>
+                            <label class="diag-option"><input type="radio" name="q22" value="No, not ready"> No, not ready</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q22_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q23">
+                            <div class="diag-q-text">23. Do you know which marketing actually brings in students or partners?</div>
+                            <label class="diag-option"><input type="radio" name="q23" value="Yes, every enquiry is tagged to its source"> Yes, every enquiry is tagged to its source</label>
+                            <label class="diag-option"><input type="radio" name="q23" value="Partly"> Partly</label>
+                            <label class="diag-option"><input type="radio" name="q23" value="I only watch followers and views"> I only watch followers and views</label>
+                            <label class="diag-option"><input type="radio" name="q23" value="No"> No</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q23_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                        <div class="diag-q" data-q="q24">
+                            <div class="diag-q-text">24. How do you decide what to spend on awards and events?</div>
+                            <label class="diag-option"><input type="radio" name="q24" value="By the enquiries they bring"> By the enquiries they bring</label>
+                            <label class="diag-option"><input type="radio" name="q24" value="By brand value, not tracked"> By brand value, not tracked</label>
+                            <label class="diag-option"><input type="radio" name="q24" value="Case by case"> Case by case</label>
+                            <label class="diag-option"><input type="radio" name="q24" value="Not reviewed"> Not reviewed</label>
+                            <div class="diag-addl"><label>Anything to add? (optional)</label><textarea name="q24_addl" placeholder="Optional"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLOSING: THREE PAIN POINTS -->
+                <div class="strat-section signal-band" id="secPain">
+                    <div class="container">
+                        <div class="section-eyebrow">Last Thing</div>
+                        <h2>Three Pain Points I Didn't Ask About</h2>
+                        <p class="strat-section-intro">
+                            Nothing above is a complete list. If there are up to three things weighing on you about Swiss School of Beauty that this
+                            questionnaire never touched, say them here. Even one is useful, and you don't need all three.
+                        </p>
+                        <div class="diag-painpoint-wrap">
+                            <div class="diag-painpoint-label">Pain point 1</div>
+                            <textarea name="pain1" placeholder="Optional"></textarea>
+                        </div>
+                        <div class="diag-painpoint-wrap">
+                            <div class="diag-painpoint-label">Pain point 2</div>
+                            <textarea name="pain2" placeholder="Optional"></textarea>
+                        </div>
+                        <div class="diag-painpoint-wrap">
+                            <div class="diag-painpoint-label">Pain point 3</div>
+                            <textarea name="pain3" placeholder="Optional"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FINISH LINE: NAME / EMAIL / SUBMIT -->
+                <div class="strat-section" id="secSubmit">
+                    <div class="container">
+                        <div class="diag-contact-block">
+                            <label for="diagName">Your Name</label>
+                            <input type="text" id="diagName" class="form-control" style="margin-bottom:16px;">
+                            <label for="diagEmail">Your Email</label>
+                            <input type="email" id="diagEmail" class="form-control">
+                            <p style="margin-top:16px;">I'll go through your answers properly and follow up directly, not over this page.</p>
+                            <button type="submit" class="diag-submit-btn" id="diagSubmitBtn">Send My Answers</button>
+                            <div id="diagError"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <div id="diagThanks">
+            <h2>Got it, thank you, Arvind.</h2>
+            <p>I'll go through these properly and bring my thinking to our meeting on 16 December.</p>
+            <p id="diagThanksEditNote">Changed your mind about something? Just come back to this page and your answers will be waiting here, ready to edit.</p>
+        </div>
+        <!-- Diagnostic End -->
+
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+        (function () {
+            var FORM_ENDPOINT = 'https://formspree.io/f/mdekwrzq';
+            var STORAGE_KEY = 'masterQuestionnaire_swissschool_v1';
+            var EDIT_WINDOW_MS = 48 * 60 * 60 * 1000; // generous window once a clean (flag-free) submission happens
+            var BUSINESS_NAME = 'Swiss School of Beauty';
+
+            // Every question card on the page, discovered at runtime (so business-specific
+            // questions added later are picked up automatically, no code changes needed).
+            function allCards() {
+                return Array.prototype.slice.call(document.querySelectorAll('.diag-q[data-q]'));
+            }
+
+            function loadSaved() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (e) { return null; }
+            }
+
+            function saveState(answers, addl, flags, name, email, firstSubmittedAt, cleanSubmittedAt) {
+                try {
+                    var prev = loadSaved();
+                    var revision = prev ? (prev.revision || 1) + 1 : 1;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        answers: answers,
+                        addl: addl,
+                        flags: flags,
+                        name: name,
+                        email: email,
+                        firstSubmittedAt: firstSubmittedAt,
+                        cleanSubmittedAt: cleanSubmittedAt || (prev ? prev.cleanSubmittedAt : null),
+                        lastSubmittedAt: new Date().toISOString(),
+                        revision: revision
+                    }));
+                } catch (e) { /* localStorage unavailable, degrade silently */ }
+            }
+
+            function fmtDate(iso) {
+                try { return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); }
+                catch (e) { return iso; }
+            }
+
+            // ---------- FLAG HANDLING ----------
+            function setFlagged(card, flagged) {
+                if (flagged) {
+                    card.classList.add('flagged');
+                    var radios = card.querySelectorAll('input[type="radio"]');
+                    for (var i = 0; i < radios.length; i++) { radios[i].checked = false; radios[i].disabled = true; }
+                    var tas = card.querySelectorAll('textarea, input[type="text"]');
+                    for (var j = 0; j < tas.length; j++) { tas[j].disabled = true; }
+                } else {
+                    card.classList.remove('flagged');
+                    var radios2 = card.querySelectorAll('input[type="radio"]');
+                    for (var k = 0; k < radios2.length; k++) { radios2[k].disabled = false; }
+                    var tas2 = card.querySelectorAll('textarea, input[type="text"]');
+                    for (var m = 0; m < tas2.length; m++) { tas2[m].disabled = false; }
+                }
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.classList.contains('diag-flag-link')) {
+                    var row = e.target.parentElement;
+                    var confirmBox = row.querySelector('.diag-flag-confirm');
+                    confirmBox.style.display = 'block';
+                    e.target.style.display = 'none';
+                }
+                if (e.target && e.target.classList.contains('diag-flag-no')) {
+                    var row2 = e.target.closest('.diag-flag-row');
+                    row2.querySelector('.diag-flag-confirm').style.display = 'none';
+                    row2.querySelector('.diag-flag-link').style.display = 'inline';
+                }
+                if (e.target && e.target.classList.contains('diag-flag-yes')) {
+                    var card = e.target.closest('.diag-q');
+                    setFlagged(card, true);
+                    updateProgress();
+                    var cards = allCards();
+                    var idx = cards.indexOf(card);
+                    if (idx >= 0 && idx < cards.length - 1) {
+                        cards[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+                if (e.target && e.target.classList.contains('diag-unflag-link')) {
+                    var card2 = e.target.closest('.diag-q');
+                    setFlagged(card2, false);
+                    var row3 = card2.querySelector('.diag-flag-row');
+                    row3.querySelector('.diag-flag-confirm').style.display = 'none';
+                    row3.querySelector('.diag-flag-link').style.display = 'inline';
+                    updateProgress();
+                }
+            });
+
+            // ---------- EDIT WINDOW / LOCK ----------
+            function applyEditWindowState() {
+                var saved = loadSaved();
+                if (!saved) { updateProgress(); return; }
+
+                for (var q in saved.answers) {
+                    if (!saved.answers.hasOwnProperty(q)) { continue; }
+                    var radios = document.getElementsByName(q);
+                    var isRadioGroup = radios.length && radios[0].type === 'radio';
+                    if (isRadioGroup) {
+                        for (var i = 0; i < radios.length; i++) { if (radios[i].value === saved.answers[q]) { radios[i].checked = true; } }
+                    } else if (radios.length) {
+                        radios[0].value = saved.answers[q];
+                    }
+                }
+                for (var a in (saved.addl || {})) {
+                    if (!saved.addl.hasOwnProperty(a)) { continue; }
+                    var el = document.getElementsByName(a)[0];
+                    if (el) { el.value = saved.addl[a]; }
+                }
+                for (var qid in (saved.flags || {})) {
+                    if (!saved.flags.hasOwnProperty(qid) || !saved.flags[qid]) { continue; }
+                    var card = document.querySelector('.diag-q[data-q="' + qid + '"]');
+                    if (card) { setFlagged(card, true); }
+                }
+                if (document.getElementById('diagName')) { document.getElementById('diagName').value = saved.name || ''; }
+                if (document.getElementById('diagEmail')) { document.getElementById('diagEmail').value = saved.email || ''; }
+                updateProgress();
+
+                var banner = document.getElementById('diagEditBanner');
+                var btn = document.getElementById('diagSubmitBtn');
+
+                if (!saved.cleanSubmittedAt) {
+                    // A submission happened but something was still flagged — stays fully
+                    // open, no lock countdown, because resolving it depends on Gaurav's
+                    // email reply timing, not a fixed clock.
+                    banner.style.display = 'block';
+                    banner.innerHTML = 'You submitted this on <strong>' + fmtDate(saved.firstSubmittedAt) + '</strong>, with one or more questions ' +
+                        'flagged for clarification. This page stays open and editable until a version goes through with nothing flagged.';
+                    btn.textContent = 'Update My Answers';
+                    return;
+                }
+
+                var cutoff = new Date(new Date(saved.cleanSubmittedAt).getTime() + EDIT_WINDOW_MS).toISOString();
+                var elapsed = Date.now() - new Date(saved.cleanSubmittedAt).getTime();
+
+                if (elapsed < EDIT_WINDOW_MS) {
+                    banner.style.display = 'block';
+                    banner.innerHTML = 'You submitted a complete version on <strong>' + fmtDate(saved.cleanSubmittedAt) + '</strong>. ' +
+                        'Change anything you like until <strong>' + fmtDate(cutoff) + '</strong>, after which it\'s considered final.';
+                    btn.textContent = 'Update My Answers';
+                } else {
+                    banner.style.display = 'block';
+                    banner.classList.add('is-locked');
+                    banner.innerHTML = 'Your answers were finalized on <strong>' + fmtDate(cutoff) + '</strong> and can\'t be changed anymore. Thanks again for going through these.';
+                    btn.style.display = 'none';
+                    document.getElementById('diagError').style.display = 'none';
+                    var allFields = document.querySelectorAll('#diagnosticForm input, #diagnosticForm textarea, #diagnosticForm button');
+                    for (var f = 0; f < allFields.length; f++) { allFields[f].disabled = true; }
+                }
+            }
+
+            // ---------- PROGRESS ----------
+            function cardIsAnswered(card) {
+                var type = card.getAttribute('data-type') || 'mcq';
+                if (card.classList.contains('flagged')) { return true; } // flagged counts toward completion
+                if (type === 'open') {
+                    var ta = card.querySelector('.diag-open-text');
+                    return !!(ta && ta.value.trim());
+                }
+                return !!card.querySelector('input[type="radio"]:checked');
+            }
+
+            function updateProgress() {
+                var cards = allCards();
+                var answered = 0, flagged = 0;
+                for (var i = 0; i < cards.length; i++) {
+                    if (cards[i].classList.contains('flagged')) { flagged++; answered++; }
+                    else if (cardIsAnswered(cards[i])) { answered++; }
+                }
+                var text = answered + ' of ' + cards.length + ' answered';
+                if (flagged > 0) { text += ' (' + flagged + ' flagged for clarification)'; }
+                document.getElementById('diagProgressText').textContent = text;
+                return answered;
+            }
+
+            document.addEventListener('change', function (e) {
+                if (e.target && (e.target.type === 'radio' || e.target.tagName === 'TEXTAREA')) {
+                    var card = e.target.closest('.diag-q');
+                    if (card) { card.classList.remove('unanswered'); }
+                    updateProgress();
+                }
+            });
+
+            document.addEventListener('click', function (ev) {
+                var a = ev.target.closest ? ev.target.closest('.diag-jump') : null;
+                if (!a) { return; }
+                ev.preventDefault();
+                var c = document.querySelector('.diag-q[data-q="' + a.getAttribute('data-q') + '"]');
+                if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            });
+
+            // ---------- SUBMIT ----------
+            document.getElementById('diagnosticForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var cards = allCards();
+                var missing = [];
+                var lines = [];
+                var flaggedLines = [];
+                var answersObj = {}, addlObj = {}, flagsObj = {};
+
+                for (var i = 0; i < cards.length; i++) {
+                    var card = cards[i];
+                    var qid = card.getAttribute('data-q');
+                    var type = card.getAttribute('data-type') || 'mcq';
+                    var qText = card.querySelector('.diag-q-text').textContent.trim();
+
+                    if (card.classList.contains('flagged')) {
+                        flagsObj[qid] = true;
+                        flaggedLines.push(qText);
+                        continue;
+                    }
+                    if (type === 'open') {
+                        var ta = card.querySelector('.diag-open-text');
+                        var val = ta ? ta.value.trim() : '';
+                        if (!val) { missing.push(qid); card.classList.add('unanswered'); continue; }
+                        answersObj[qid] = val;
+                        lines.push(qText + '\nAnswer: ' + val + '\n');
+                    } else {
+                        var checked = card.querySelector('input[type="radio"]:checked');
+                        if (!checked) { missing.push(qid); card.classList.add('unanswered'); continue; }
+                        answersObj[qid] = checked.value;
+                        var addlEl = card.querySelector('.diag-addl textarea');
+                        var addlVal = addlEl ? addlEl.value.trim() : '';
+                        if (addlVal) { addlObj[qid + '_addl'] = addlVal; }
+                        lines.push(qText + '\nAnswer: ' + checked.value + (addlVal ? '\nAdditional: ' + addlVal : '') + '\n');
+                    }
+                }
+
+                // pain points are always optional
+                var painLines = [];
+                ['pain1', 'pain2', 'pain3'].forEach(function (name) {
+                    var el = document.querySelector('[name="' + name + '"]');
+                    var val = el ? el.value.trim() : '';
+                    if (val) { answersObj[name] = val; painLines.push(val); }
+                });
+
+                var nameVal = document.getElementById('diagName').value.trim();
+                var emailVal = document.getElementById('diagEmail').value.trim();
+
+                if (missing.length > 0 || !nameVal || !emailVal) {
+                    var errEl = document.getElementById('diagError');
+                    var parts = [];
+                    if (missing.length > 0) {
+                        var links = missing.map(function (id) {
+                            var num = id.replace('q', '');
+                            return '<a href="#" class="diag-jump" data-q="' + id + '">' + num + '</a>';
+                        }).join(', ');
+                        parts.push('Not sent yet. You have not answered ' + (missing.length === 1 ? 'question ' : 'questions ') + links + '. Every question needs an answer before you can send. Tap a number to jump to it.');
+                    }
+                    if (!nameVal || !emailVal) { parts.push('Your name and email are needed as well.'); }
+                    errEl.innerHTML = parts.join('<br>');
+                    errEl.style.display = 'block';
+                    return;
+                }
+                document.getElementById('diagError').style.display = 'none';
+
+                var btn = document.getElementById('diagSubmitBtn');
+                btn.textContent = 'Sending…';
+                btn.disabled = true;
+
+                var priorSaved = loadSaved();
+                var isRevision = !!priorSaved;
+                var firstSubmittedAt = isRevision ? priorSaved.firstSubmittedAt : new Date().toISOString();
+                var isClean = flaggedLines.length === 0;
+                var cleanSubmittedAt = isClean ? new Date().toISOString() : null;
+
+                var subjectBits = [BUSINESS_NAME + ' | Questionnaire for Arvind | ' + nameVal];
+                if (isRevision) { subjectBits.push('(revised)'); }
+                if (!isClean) { subjectBits.push('(' + flaggedLines.length + ' flagged)'); }
+
+                var messageParts = [];
+                if (flaggedLines.length) {
+                    messageParts.push('⚠ FLAGGED FOR CLARIFICATION (' + flaggedLines.length + '):\n' + flaggedLines.map(function (t) { return '- ' + t; }).join('\n') + '\n');
+                }
+                messageParts.push(lines.join('\n'));
+                if (painLines.length) {
+                    messageParts.push('THREE PAIN POINTS NOT COVERED ABOVE:\n' + painLines.map(function (t, idx) { return (idx + 1) + '. ' + t; }).join('\n'));
+                }
+
+                fetch(FORM_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        name: nameVal,
+                        email: emailVal,
+                        _replyto: emailVal,
+                        subject: subjectBits.join(' '),
+                        message: messageParts.join('\n')
+                    })
+                }).then(function (res) {
+                    if (res.ok) {
+                        saveState(answersObj, addlObj, flagsObj, nameVal, emailVal, firstSubmittedAt, cleanSubmittedAt);
+                        document.getElementById('diagForm').style.display = 'none';
+                        document.getElementById('diagThanks').style.display = 'block';
+                        if (!isClean) {
+                            document.getElementById('diagThanksEditNote').textContent = 'A few questions are flagged for clarification. I\'ll email you an explanation, then you can come back to this page any time to finish those and resubmit.';
+                        }
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        throw new Error('bad response');
+                    }
+                }).catch(function () {
+                    btn.textContent = 'Send My Answers';
+                    btn.disabled = false;
+                    document.getElementById('diagError').style.display = 'block';
+                    document.getElementById('diagError').textContent = "Something didn't go through. Give it another try, or reach out directly.";
+                });
+            });
+
+            applyEditWindowState();
+        })();
+        </script>
+    </body>
+</html>
